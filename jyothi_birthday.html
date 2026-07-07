@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile View with Animations</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+    button {
+      color: red;
+      background-color: purple;
+      cursor: pointer;
+      border-radius: 5px;
+      border: none;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      width: 80%;
+      max-width: 200px;
+      height: 50px;
+      padding: 10px;
+      font-size: 16px;
+      transition: transform 0.2s ease;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+    h1 {
+      color: red;
+      font-size: 1.5rem;
+      margin-top: 20px;
+      opacity: 0;
+      animation: fadeInDown 1s forwards;
+    }
+    img {
+      border-radius: 50%;
+      width: 90%;
+      max-width: 300px;
+      height: auto;
+      margin-top: 20px;
+      opacity: 0;
+      animation: zoomIn 1s forwards;
+      animation-delay: 0.5s;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes zoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    let btn1 = document.createElement('button');
+    btn1.textContent = 'Click Me';
+    document.body.append(btn1);
+
+    btn1.onclick = show_image;
+
+    function show_image() {
+      let b = document.createElement('h1');
+      b.textContent = 'Happy Birthday Jyothi';
+
+      let a = document.createElement('img');
+      a.src = 'WhatsApp Image 2026-07-07 at 11.15.06 AM.jpeg';
+
+      document.body.append(b, a);
+    }
+  </script>
+</body>
+</html>
